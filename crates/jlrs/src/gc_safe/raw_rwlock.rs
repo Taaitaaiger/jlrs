@@ -10,13 +10,13 @@ pub struct RawGcSafeRwLock<const R: bool = false> {
     inner: RawRwLock<R>,
 }
 
-unsafe impl<const R: bool> lock_api::RawRwLock for RawGcSafeRwLock<R> {
+unsafe impl<const R: bool> parking_lot::lock_api::RawRwLock for RawGcSafeRwLock<R> {
     const INIT: Self = RawGcSafeRwLock {
         inner: RawRwLock::INIT,
     };
 
-    type ExclusiveGuard = <RawRwLock as lock_api::RawRwLock>::ExclusiveGuard;
-    type SharedGuard = <RawRwLock as lock_api::RawRwLock>::SharedGuard;
+    type ExclusiveGuard = <RawRwLock as parking_lot::lock_api::RawRwLock>::ExclusiveGuard;
+    type SharedGuard = <RawRwLock as parking_lot::lock_api::RawRwLock>::SharedGuard;
 
     #[inline]
     fn lock_shared(&self) -> Self::SharedGuard {
@@ -83,7 +83,7 @@ unsafe impl<const R: bool> lock_api::RawRwLock for RawGcSafeRwLock<R> {
     }
 }
 
-unsafe impl<const R: bool> lock_api::RawRwLockFair for RawGcSafeRwLock<R> {
+unsafe impl<const R: bool> parking_lot::lock_api::RawRwLockFair for RawGcSafeRwLock<R> {
     #[inline]
     unsafe fn unlock_shared_fair(&self, guard: Self::SharedGuard) {
         unsafe { self.inner.unlock_shared_fair(guard) }
@@ -105,14 +105,14 @@ unsafe impl<const R: bool> lock_api::RawRwLockFair for RawGcSafeRwLock<R> {
     }
 }
 
-unsafe impl<const R: bool> lock_api::RawRwLockDowngrade for RawGcSafeRwLock<R> {
+unsafe impl<const R: bool> parking_lot::lock_api::RawRwLockDowngrade for RawGcSafeRwLock<R> {
     #[inline]
     unsafe fn downgrade(&self, guard: Self::ExclusiveGuard) -> Self::SharedGuard {
         unsafe { self.inner.downgrade(guard) }
     }
 }
 
-unsafe impl<const R: bool> lock_api::RawRwLockTimed for RawGcSafeRwLock<R> {
+unsafe impl<const R: bool> parking_lot::lock_api::RawRwLockTimed for RawGcSafeRwLock<R> {
     type Duration = Duration;
     type Instant = Instant;
 
@@ -137,8 +137,8 @@ unsafe impl<const R: bool> lock_api::RawRwLockTimed for RawGcSafeRwLock<R> {
     }
 }
 
-unsafe impl<const R: bool> lock_api::RawRwLockUpgrade for RawGcSafeRwLock<R> {
-    type UpgradableGuard = <RawRwLock as lock_api::RawRwLockUpgrade>::UpgradableGuard;
+unsafe impl<const R: bool> parking_lot::lock_api::RawRwLockUpgrade for RawGcSafeRwLock<R> {
+    type UpgradableGuard = <RawRwLock as parking_lot::lock_api::RawRwLockUpgrade>::UpgradableGuard;
     #[inline]
     fn lock_upgradable(&self) -> Self::UpgradableGuard {
         unsafe {
@@ -189,7 +189,7 @@ unsafe impl<const R: bool> lock_api::RawRwLockUpgrade for RawGcSafeRwLock<R> {
     }
 }
 
-unsafe impl<const R: bool> lock_api::RawRwLockUpgradeFair for RawGcSafeRwLock<R> {
+unsafe impl<const R: bool> parking_lot::lock_api::RawRwLockUpgradeFair for RawGcSafeRwLock<R> {
     #[inline]
     unsafe fn unlock_upgradable_fair(&self, guard: Self::UpgradableGuard) {
         unsafe { self.inner.unlock_upgradable_fair(guard) }
@@ -201,7 +201,7 @@ unsafe impl<const R: bool> lock_api::RawRwLockUpgradeFair for RawGcSafeRwLock<R>
     }
 }
 
-unsafe impl<const R: bool> lock_api::RawRwLockUpgradeDowngrade for RawGcSafeRwLock<R> {
+unsafe impl<const R: bool> parking_lot::lock_api::RawRwLockUpgradeDowngrade for RawGcSafeRwLock<R> {
     #[inline]
     unsafe fn downgrade_upgradable(&self, guard: Self::UpgradableGuard) -> Self::SharedGuard {
         unsafe { self.inner.downgrade_upgradable(guard) }
@@ -213,7 +213,7 @@ unsafe impl<const R: bool> lock_api::RawRwLockUpgradeDowngrade for RawGcSafeRwLo
     }
 }
 
-unsafe impl<const R: bool> lock_api::RawRwLockUpgradeTimed for RawGcSafeRwLock<R> {
+unsafe impl<const R: bool> parking_lot::lock_api::RawRwLockUpgradeTimed for RawGcSafeRwLock<R> {
     #[inline]
     fn try_lock_upgradable_until(&self, timeout: Instant) -> Option<Self::UpgradableGuard> {
         self.inner.try_lock_upgradable_until(timeout)

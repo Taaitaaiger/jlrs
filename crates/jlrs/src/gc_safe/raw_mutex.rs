@@ -10,12 +10,12 @@ pub struct RawGcSafeMutex {
     inner: RawMutex,
 }
 
-unsafe impl lock_api::RawMutex for RawGcSafeMutex {
+unsafe impl parking_lot::lock_api::RawMutex for RawGcSafeMutex {
     const INIT: Self = RawGcSafeMutex {
         inner: RawMutex::INIT,
     };
 
-    type Guard = <RawMutex as lock_api::RawMutex>::Guard;
+    type Guard = <RawMutex as parking_lot::lock_api::RawMutex>::Guard;
 
     #[inline]
     fn lock(&self) -> Self::Guard {
@@ -48,7 +48,7 @@ unsafe impl lock_api::RawMutex for RawGcSafeMutex {
     }
 }
 
-unsafe impl lock_api::RawMutexFair for RawGcSafeMutex {
+unsafe impl parking_lot::lock_api::RawMutexFair for RawGcSafeMutex {
     #[inline]
     unsafe fn unlock_fair(&self, guard: Self::Guard) {
         unsafe { self.inner.unlock_fair(guard) }
@@ -60,7 +60,7 @@ unsafe impl lock_api::RawMutexFair for RawGcSafeMutex {
     }
 }
 
-unsafe impl lock_api::RawMutexTimed for RawGcSafeMutex {
+unsafe impl parking_lot::lock_api::RawMutexTimed for RawGcSafeMutex {
     type Duration = Duration;
     type Instant = Instant;
 
