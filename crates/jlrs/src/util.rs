@@ -1,9 +1,12 @@
-use std::ffi::{c_int, c_void};
-use std::{ffi::CStr, process::abort, ptr::null_mut, sync::atomic::AtomicPtr};
+use std::{
+    ffi::{CStr, c_int, c_void},
+    process::abort,
+    ptr::null_mut,
+    sync::atomic::AtomicPtr,
+};
 
 use atomic::Ordering;
-use jl_sys::{jl_dlclose, jl_dlopen};
-use jl_sys::{jl_get_pgcstack, jl_value_t};
+use jl_sys::{jl_dlclose, jl_dlopen, jl_get_pgcstack, jl_value_t};
 use jlrs_sys::jlrs_dlsym;
 
 use crate::prelude::Target;
