@@ -6,6 +6,10 @@
 
 - The `bytemuck` feature implements bytemuck's `Pod` and `Zeroable` traits for the static array types. The `bytemuck` features of `half` and `num-complex` are also enabled by this feature.
 
+- Tentative support for Julia 1.14.0
+
+- The `write_barrier` function has been removed and replaced by the `WriteSlot` and `WriteSlotAtomic` traits.
+
 ## v0.24
 
 - Handle version compatibility solely through jlrs-compat.
