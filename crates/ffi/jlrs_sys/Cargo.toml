@@ -1,6 +1,6 @@
 [package]
 name = "jlrs-sys"
-version = "0.3.2"
+version = "0.4.0"
 authors = ["Thomas van Doornmalen <thomas.vandoornmalen@gmail.com>"]
 description = """
 Low-level extensions to the Julia C API
@@ -25,11 +25,11 @@ windows = []
 docs = []
 
 [dependencies]
-jl-sys = { path = "../jl_sys", version = "0.28"}
+jl-sys = { path = "../jl_sys", version = "0.29"}
 
 [build-dependencies]
 find-julia = { path = "../../build_utils/find_julia", version = "0.2" }
-jlrs-compat = { path = "../../build_utils/jlrs_compat", version = "0.2" }
+jlrs-compat = { path = "../../build_utils/jlrs_compat", version = "0.3" }
 cc = "1"
 cfg-if = "1"
 

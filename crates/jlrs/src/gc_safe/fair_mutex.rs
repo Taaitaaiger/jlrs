@@ -9,7 +9,7 @@ pub type GcSafeFairMutex<T> = lock_api::Mutex<RawGcSafeFairMutex, T>;
 
 /// Create a new GC-safe fair mutex. See [`parking_lot::const_fair_mutex`] for more information.
 pub const fn const_gc_safe_fair_mutex<T>(val: T) -> GcSafeFairMutex<T> {
-    GcSafeFairMutex::const_new(<RawGcSafeFairMutex as lock_api::RawMutex>::INIT, val)
+    GcSafeFairMutex::new(val)
 }
 
 /// A GC-safe `FairMutexGuard`. See [`parking_lot::FairMutexGuard`] for more information.

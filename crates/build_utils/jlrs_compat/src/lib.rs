@@ -9,7 +9,7 @@ pub const MAJOR_VERSION: u32 = 1;
 pub const MIN_MINOR_VERSION: u32 = 10;
 
 /// Maximum supported Julia minor version
-pub const MAX_MINOR_VERSION: u32 = 13;
+pub const MAX_MINOR_VERSION: u32 = 14;
 
 /// Nightly Julia minor version
 ///
@@ -18,4 +18,4 @@ pub const MAX_MINOR_VERSION: u32 = 13;
 pub const NIGHTLY_MINOR_VERSION: u32 = MAX_MINOR_VERSION + 1;
 
 /// Julia minor version when building documentation for docs.rs
-pub const DOCS_MINOR_VERSION: u32 = 12;
+pub const DOCS_MINOR_VERSION: u32 = MAX_MINOR_VERSION;
