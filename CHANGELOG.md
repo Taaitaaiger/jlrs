@@ -10,6 +10,8 @@
 
 - The `write_barrier` function has been removed and replaced by the `WriteSlot` and `WriteSlotAtomic` traits.
 
+- parking_lot has been updated to version 0.13, all gc-safe synchronization primitives map to the updated types. In particular, `GcSafeRwLock` has gained a constant bool parameter `R` which indicates whether readers are prioritized over writers. If `R` is set to `true` readers are prioritized over writers, which may starve writers. The default value of `R` is `false`.
+
 ## v0.24
 
 - Handle version compatibility solely through jlrs-compat.

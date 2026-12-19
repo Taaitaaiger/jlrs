@@ -10,35 +10,36 @@ pub struct RawGcSafeFairMutex {
     inner: RawMutex,
 }
 
-unsafe impl lock_api::RawMutex for RawGcSafeFairMutex {
+unsafe impl parking_lot::lock_api::RawMutex for RawGcSafeFairMutex {
     const INIT: Self = RawGcSafeFairMutex {
-        inner: <RawMutex as lock_api::RawMutex>::INIT,
+        inner: <RawMutex as parking_lot::lock_api::RawMutex>::INIT,
     };
 
-    type GuardMarker = <RawMutex as lock_api::RawMutex>::GuardMarker;
+    type Guard = <RawMutex as parking_lot::lock_api::RawMutex>::Guard;
 
     #[inline]
-    fn lock(&self) {
+    fn lock(&self) -> Self::Guard {
         unsafe {
-            if self.try_lock() {
-                return;
+            if let Some(guard) = self.try_lock() {
+                return guard;
             }
 
             let ptls = get_tls();
             let state = jlrs_gc_safe_enter(ptls);
-            self.inner.lock();
+            let guard = self.inner.lock();
             jlrs_gc_safe_leave(ptls, state);
+            guard
         }
     }
 
     #[inline]
-    fn try_lock(&self) -> bool {
+    fn try_lock(&self) -> Option<Self::Guard> {
         self.inner.try_lock()
     }
 
     #[inline]
-    unsafe fn unlock(&self) {
-        unsafe { self.inner.unlock() }
+    unsafe fn unlock(&self, guard: Self::Guard) {
+        unsafe { self.inner.unlock(guard) }
     }
 
     #[inline]
@@ -47,29 +48,29 @@ unsafe impl lock_api::RawMutex for RawGcSafeFairMutex {
     }
 }
 
-unsafe impl lock_api::RawMutexFair for RawGcSafeFairMutex {
+unsafe impl parking_lot::lock_api::RawMutexFair for RawGcSafeFairMutex {
     #[inline]
-    unsafe fn unlock_fair(&self) {
-        unsafe { self.inner.unlock_fair() }
+    unsafe fn unlock_fair(&self, guard: Self::Guard) {
+        unsafe { self.inner.unlock_fair(guard) }
     }
 
     #[inline]
-    unsafe fn bump(&self) {
-        unsafe { self.inner.bump() }
+    unsafe fn bump(&self, guard: &mut Self::Guard) {
+        unsafe { self.inner.bump(guard) }
     }
 }
 
-unsafe impl lock_api::RawMutexTimed for RawGcSafeFairMutex {
+unsafe impl parking_lot::lock_api::RawMutexTimed for RawGcSafeFairMutex {
     type Duration = Duration;
     type Instant = Instant;
 
     #[inline]
-    fn try_lock_until(&self, timeout: Instant) -> bool {
+    fn try_lock_until(&self, timeout: Instant) -> Option<Self::Guard> {
         self.inner.try_lock_until(timeout)
     }
 
     #[inline]
-    fn try_lock_for(&self, timeout: Duration) -> bool {
+    fn try_lock_for(&self, timeout: Duration) -> Option<Self::Guard> {
         self.inner.try_lock_for(timeout)
     }
 }

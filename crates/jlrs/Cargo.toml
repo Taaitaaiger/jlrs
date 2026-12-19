@@ -90,15 +90,14 @@ macos = ["jlrs-sys/macos"]
 docs = ["jl-sys/docs", "jlrs-sys/docs", "jlrs-macros/docs", "full"]
 
 [dependencies]
-jl-sys = { version = "0.28", path = "../ffi/jl_sys" }
-jlrs-sys = { version = "0.3", path = "../ffi/jlrs_sys" }
-jlrs-macros = { version = "0.7", path = "../jlrs_macros" }
+jl-sys = { version = "0.29", path = "../ffi/jl_sys" }
+jlrs-sys = { version = "0.4", path = "../ffi/jlrs_sys" }
+jlrs-macros = { version = "0.8", path = "../jlrs_macros" }
 smallvec = { version = "1", features = ["const_generics"] }
 thiserror = "2"
 once_cell = "1"
-parking_lot = "0.12"
+parking_lot = "0.13"
 rustc-hash = "2"
-lock_api = "0.4"
 fnv = "1"
 atomic = "0.6"
 semver = "1"
@@ -116,7 +115,7 @@ tokio = { version = "1", features = ["rt", "time", "sync"] }
 nalgebra = { version = "0.35", features = ["bytemuck"] }
 
 [build-dependencies]
-jlrs-compat = { path = "../build_utils/jlrs_compat", version = "0.2" }
+jlrs-compat = { path = "../build_utils/jlrs_compat", version = "0.3" }
 find-julia = { path = "../build_utils/find_julia", version = "0.2" }
 
 [package.metadata.docs.rs]

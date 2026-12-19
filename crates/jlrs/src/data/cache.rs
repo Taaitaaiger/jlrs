@@ -11,7 +11,7 @@ use rustc_hash::FxBuildHasher;
 use crate::gc_safe::GcSafeRwLock;
 
 pub(crate) struct Cache<K, V, S = RandomState> {
-    map: GcSafeRwLock<HashMap<K, V, S>>,
+    map: GcSafeRwLock<HashMap<K, V, S>, false>,
     dirty: AtomicBool,
 }
 

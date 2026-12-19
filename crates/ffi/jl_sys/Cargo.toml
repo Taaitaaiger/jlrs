@@ -1,6 +1,6 @@
 [package]
 name = "jl-sys"
-version = "0.28.2"
+version = "0.29.0"
 authors = ["Thomas van Doornmalen <thomas.vandoornmalen@gmail.com>"]
 description = """
 jl-sys contains the generated bindings for the Julia C API used by jlrs.
@@ -23,7 +23,7 @@ docs = []
 
 [build-dependencies]
 find-julia = { path = "../../build_utils/find_julia", version = "0.2" }
-jlrs-compat = { path = "../../build_utils/jlrs_compat", version = "0.2" }
+jlrs-compat = { path = "../../build_utils/jlrs_compat", version = "0.3" }
 
 [package.metadata.docs.rs]
 features = ["docs"]
