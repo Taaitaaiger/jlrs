@@ -422,12 +422,10 @@ pub unsafe trait OpaqueType: Sized + Send + Sync + 'static {
 /// ```
 /// # use jlrs::prelude::*;
 /// # use std::collections::HashMap;
-/// use jlrs::{
-///     data::{
-///         managed::erase_scope_lifetime,
-///         types::foreign_type::{ForeignType as FT, mark::Mark},
-///         write_slot::WriteSlot,
-///     },
+/// use jlrs::data::{
+///     managed::erase_scope_lifetime,
+///     types::foreign_type::{ForeignType as FT, mark::Mark},
+///     write_slot::WriteSlot,
 /// };
 ///
 /// unsafe fn mark_map<M: Mark, P: FT>(

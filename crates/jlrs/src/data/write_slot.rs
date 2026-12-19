@@ -75,11 +75,10 @@ pub unsafe trait WriteSlot<'data>: WriteSlotAtomic<'data> {
         let slot_ptr = slot as *mut _ as *mut _;
 
         let val_ptr = val.map(|v| v.unwrap(Private).cast()).unwrap_or_default();
-        unsafe { 
+        unsafe {
             jlrs_gc_wb(parent as *mut _, slot_ptr, val_ptr);
             *slot = std::mem::transmute(val_ptr);
         }
-
     }
 }
 
