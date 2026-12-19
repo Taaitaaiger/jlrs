@@ -10,8 +10,6 @@
 
 - The `write_barrier` function has been removed and is replaced by the `WriteSlot` and `WriteSlotAtomic` traits.
 
-- The `AsMaybeUninit` trait has been added to support conversions from `&mut T` to `&mut MaybeUninit<T>`.
-
 ## v0.24
 
 - Handle version compatibility solely through jlrs-compat.

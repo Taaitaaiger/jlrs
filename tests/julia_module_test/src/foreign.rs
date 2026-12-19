@@ -2,7 +2,6 @@ use std::{collections::HashMap, ops::AddAssign};
 
 use jlrs::{
     call::Call,
-    convert::as_maybe_uninit::AsMaybeUninit,
     data::{
         managed::{
             erase_scope_lifetime,
@@ -156,7 +155,7 @@ impl ForeignThing {
 
     pub fn set(&mut self, value: Value<'_, 'static>) {
         unsafe {
-            self.write_slot(|s| s.a.as_maybe_uninit(), Some(erase_scope_lifetime(value)));
+            self.write_slot(|s| &mut s.a, Some(erase_scope_lifetime(value)));
         }
     }
 }

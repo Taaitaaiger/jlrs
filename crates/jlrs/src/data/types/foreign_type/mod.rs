@@ -21,7 +21,6 @@
 //! use std::{collections::HashMap, iter::Sum};
 //!
 //! use jlrs::{
-//!     convert::as_maybe_uninit::AsMaybeUninit,
 //!     data::{
 //!         managed::erase_scope_lifetime,
 //!         types::foreign_type::{ForeignType as FT, mark::Mark},
@@ -78,7 +77,7 @@
 //!             self.write_slot(
 //!                 |s| {
 //!                     s.data.push(None);
-//!                     s.data.last_mut().unwrap().as_maybe_uninit()
+//!                     s.data.last_mut().unwrap()
 //!                 },
 //!                 Some(erase_scope_lifetime(data)),
 //!             );
@@ -88,7 +87,7 @@
 //!             }
 //!
 //!             self.write_slot(
-//!                 |s| s.map.get_mut(&()).unwrap().as_maybe_uninit(),
+//!                 |s| s.map.get_mut(&()).unwrap(),
 //!                 Some(erase_scope_lifetime(data)),
 //!             );
 //!         };
@@ -424,7 +423,6 @@ pub unsafe trait OpaqueType: Sized + Send + Sync + 'static {
 /// # use jlrs::prelude::*;
 /// # use std::collections::HashMap;
 /// use jlrs::{
-///     convert::as_maybe_uninit::AsMaybeUninit,
 ///     data::{
 ///         managed::erase_scope_lifetime,
 ///         types::foreign_type::{ForeignType as FT, mark::Mark},
@@ -455,7 +453,7 @@ pub unsafe trait OpaqueType: Sized + Send + Sync + 'static {
 ///             self.write_slot(
 ///                 |s| {
 ///                     s.data.push(None);
-///                     s.data.last_mut().unwrap().as_maybe_uninit()
+///                     s.data.last_mut().unwrap()
 ///                 },
 ///                 Some(erase_scope_lifetime(data)),
 ///             );
@@ -465,7 +463,7 @@ pub unsafe trait OpaqueType: Sized + Send + Sync + 'static {
 ///             }
 ///
 ///             self.write_slot(
-///                 |s| s.map.get_mut(&()).unwrap().as_maybe_uninit(),
+///                 |s| s.map.get_mut(&()).unwrap(),
 ///                 Some(erase_scope_lifetime(data)),
 ///             );
 ///         };

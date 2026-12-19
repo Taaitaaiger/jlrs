@@ -1,6 +1,5 @@
 use std::{
     ffi::c_void,
-    mem::MaybeUninit,
     sync::atomic::{AtomicPtr, Ordering},
 };
 
@@ -66,7 +65,7 @@ pub unsafe trait WriteSlot<'data>: WriteSlotAtomic<'data> {
     /// data will be written to.
     unsafe fn write_slot<'v_scope, V>(
         &mut self,
-        slot: impl Fn(&mut Self) -> &mut MaybeUninit<Option<Weak<'v_scope, 'data, V>>>,
+        slot: impl Fn(&mut Self) -> &mut Option<Weak<'v_scope, 'data, V>>,
         val: Option<V>,
     ) where
         V: Managed<'v_scope, 'data>,
@@ -76,9 +75,11 @@ pub unsafe trait WriteSlot<'data>: WriteSlotAtomic<'data> {
         let slot_ptr = slot as *mut _ as *mut _;
 
         let val_ptr = val.map(|v| v.unwrap(Private).cast()).unwrap_or_default();
-        unsafe { jlrs_gc_wb(parent as *mut _, slot_ptr, val_ptr) }
+        unsafe { 
+            jlrs_gc_wb(parent as *mut _, slot_ptr, val_ptr);
+            *slot = std::mem::transmute(val_ptr);
+        }
 
-        slot.write(val.map(|v| v.as_weak()));
     }
 }
 
