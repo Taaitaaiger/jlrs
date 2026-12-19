@@ -1,13 +1,9 @@
 use std::ffi::{c_int, c_void};
-#[cfg(not(any(windows, target_os = "windows", feature = "windows")))]
 use std::{ffi::CStr, process::abort, ptr::null_mut, sync::atomic::AtomicPtr};
 
-#[cfg(not(any(windows, target_os = "windows", feature = "windows")))]
 use atomic::Ordering;
-#[cfg(not(any(windows, target_os = "windows", feature = "windows")))]
 use jl_sys::{jl_dlclose, jl_dlopen};
 use jl_sys::{jl_get_pgcstack, jl_value_t};
-#[cfg(not(any(windows, target_os = "windows", feature = "windows")))]
 use jlrs_sys::jlrs_dlsym;
 
 use crate::prelude::Target;
@@ -18,24 +14,6 @@ pub trait RequireSend: Send {}
 
 pub(crate) type UvAsyncSendFn = unsafe extern "C" fn(handle: *mut c_void) -> c_int;
 
-#[cfg(any(windows, target_os = "windows", feature = "windows"))]
-#[cfg_attr(
-    all(
-        any(windows, target_os = "windows", feature = "windows"),
-        target_pointer_width = "64"
-    ),
-    link(name = "libuv-2", kind = "raw-dylib")
-)]
-unsafe extern "C" {
-    pub fn uv_async_send(async_: *mut c_void) -> ::std::os::raw::c_int;
-}
-
-#[cfg(any(windows, target_os = "windows", feature = "windows"))]
-pub(crate) unsafe fn uv_async_send_func() -> UvAsyncSendFn {
-    uv_async_send
-}
-
-#[cfg(not(any(windows, target_os = "windows", feature = "windows")))]
 pub(crate) unsafe fn uv_async_send_func() -> UvAsyncSendFn {
     unsafe {
         static UV_ASYNC_SEND: AtomicPtr<c_void> = AtomicPtr::new(null_mut());
@@ -53,12 +31,18 @@ pub(crate) unsafe fn uv_async_send_func() -> UvAsyncSendFn {
 
 #[inline(never)]
 #[cold]
-#[cfg(not(any(windows, target_os = "windows", feature = "windows")))]
 unsafe fn load_uv_async_send_func(tgt: &AtomicPtr<c_void>) -> *mut c_void {
     // The uv_async_send function normally requires linking libuv to use, which is kind of awkward
     // to do. Instead, we load it dynamically.
     unsafe {
+        #[cfg(any(windows, target_os = "windows", feature = "windows"))]
+        let handle = {
+            const FNAME: &'static CStr = c"libjulia-internal.dll";
+            jl_dlopen(FNAME.as_ptr(), 8)
+        };
+        #[cfg(not(any(windows, target_os = "windows", feature = "windows")))]
         let handle = jl_dlopen(null_mut(), 8);
+
         let mut func: *mut c_void = null_mut();
 
         const SYM: &'static CStr = c"uv_async_send";
